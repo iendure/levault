@@ -16,7 +16,7 @@
 
 </div>
 
-![ENDURE LeVault Project](https://github.com/iendure/levault/blob/main/LeVault.jpg?raw=true)
+![ENDURE LeVault Project](https://github.com/iendure/levault/blob/main/og-image.jpg?raw=true)
 
 ## Executive Summary & Quick Commands {#executive-summary}
 
