@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+OUT_FILE="${PROJECT_ROOT}/docs/dev/handoff.md"
+DB_PATH="${PROJECT_ROOT}/private_storage/endure_leads.sqlite"
+
+cd "${PROJECT_ROOT}"
+mkdir -p "$(dirname "${OUT_FILE}")"
+
+GIT_BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown")"
+GIT_HEAD="$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")"
+GIT_COMMITS="$(git log -n 6 --pretty=format:'- `%h` %s (%ad)' --date=short 2>/dev/null || echo "- No git history")"
+GIT_STATUS_SHORT="$(git status -s 2>/dev/null || true)"
+[ -z "${GIT_STATUS_SHORT}" ] && GIT_STATUS_SHORT="clean"
+
+DB_SUMMARY="Not initialized yet"
+if [ -f "${DB_PATH}" ] && command -v sqlite3 >/dev/null 2>&1; then
+  WAL_MODE="$(sqlite3 "${DB_PATH}" "PRAGMA journal_mode;" 2>/dev/null || echo "unknown")"
+  INTEG="$(sqlite3 "${DB_PATH}" "PRAGMA integrity_check;" 2>/dev/null || echo "unknown")"
+  LEADS_CNT="$(sqlite3 "${DB_PATH}" "SELECT COUNT(*) FROM leads;" 2>/dev/null || echo "0")"
+  SUBS_CNT="$(sqlite3 "${DB_PATH}" "SELECT COUNT(*) FROM submissions;" 2>/dev/null || echo "0")"
+  VIEWS_CNT="$(sqlite3 "${DB_PATH}" "SELECT COUNT(*) FROM panel_views;" 2>/dev/null || echo "0")"
+  DB_SUMMARY="journal_mode=${WAL_MODE}, integrity_check=${INTEG}, leads=${LEADS_CNT}, submissions=${SUBS_CNT}, panel_views=${VIEWS_CNT}"
+fi
+
+HAS_LOCAL_CFG="no"
+[ -f "${PROJECT_ROOT}/config/vault_config.php" ] && HAS_LOCAL_CFG="yes (gitignored)"
+
+{
+  echo "# ENDURE Vault — Chat Handoff Snapshot (\`docs/dev/handoff.md\`)"
+  echo ""
+  echo "Generated at (UTC): \`$(date -u '+%Y-%m-%d %H:%M:%S UTC')\`"
+  echo ""
+  echo "## 1. System & Continuation Context"
+  echo "- **Project:** ENDURE Vault (\`endure_lead_vault\` v1.0)"
+  echo "- **Live Public URL:** \`https://api.endure.digital/vault/\`"
+  echo "- **Live Panel URL:** \`https://api.endure.digital/vault/panel/\`"
+  echo "- **Remote Host & Path:** \`hangar:~/www/api.endure.digital/endure_lead_vault_1.0/\` (web root serves \`public/\`)"
+  echo "- **Local \`config/vault_config.php\` Present:** \`${HAS_LOCAL_CFG}\`"
+  echo "- **SQLite State:** \`${DB_SUMMARY}\`"
+  echo "- **Git Branch / HEAD:** \`${GIT_BRANCH}\` @ \`${GIT_HEAD}\`"
+  echo ""
+  echo "## 2. Documentation & Repository Map"
+  echo "- \`README_1.0.md\` — Kept at project root as primary project README."
+  echo "- \`docs/dev/handoff.md\` — Generated chat handoff document (\`./bin/handoff.sh\`)."
+  echo "- \`docs/dev/collaboration_protocol.md\` — Interaction, command formatting, and iteration rules."
+  echo "- \`docs/specs/quantumcms_spec_1.0.md\` — Multi-site CMS telemetry & integration spec."
+  echo "- \`docs/governance/changelog.md\` — Change log."
+  echo "- \`docs/governance/roadmap.md\` — Planned engineering roadmap."
+  echo "- \`docs/governance/todo.md\` — Imminent tasks."
+  echo "- \`public/api/\` — \`capture.php\`, \`health.php\`, \`telemetry_collector.js\`."
+  echo "- \`public/panel/\` — \`index.php\`, \`lead_detail.php\`, \`export.php\`, \`export_csv.php\`, \`_vault_panel.php\`, \`.htaccess\`."
+  echo "- \`bin/\` — \`validate_edeal.sh\`, \`smoke_test_edeal.sh\`, \`remote_smoke_test_edeal.sh\`, \`simulate_cms_cases.sh\`, \`handoff.sh\`."
+  echo ""
+  echo "## 3. Non-Negotiable Engineering Rules"
+  echo "1. **Language:** Write all code, scripts, comments, commit messages, and documentation in **English**."
+  echo "2. **Command blocks:** Use single consolidated command blocks starting with \`clear && cd \"/a/dev@local/api/endure_lead_vault_1.0\" || exit 1\`. Never use \`sudo\`, and never use \`local\` or \`return\` outside functions in Bash scripts."
+  echo "3. **Security & privacy:** Never leak secrets from \`config/vault_config.php\`, never put local workstation paths in \`README_1.0.md\`, keep \`private_storage/\` at \`0700\` and sensitive files at \`0600\`, enforce CSRF on panel \`POST\` actions, and neutralize spreadsheet formula injection (\`=\`, \`+\`, \`-\`, \`@\`, \`\\\\t\`, \`\\\\r\`) in CSV/TSV exports."
+  echo "4. **PHP syntax:** Keep \`declare(strict_types=1);\` as the very first statement after \`<?php\`."
+  echo "5. **Sync routine:** Run \`./bin/handoff.sh\` and \`./bin/validate_edeal.sh\`, commit to \`main\`, and sync via \`rsync -avz /a/dev@local/api/endure_lead_vault_1.0/ hangar:~/www/api.endure.digital/endure_lead_vault_1.0/\`."
+  echo ""
+  echo "## 4. Recent Commits & Working Tree"
+  printf '%s\n' "${GIT_COMMITS}"
+  echo ""
+  echo "Working tree status:"
+  echo '```text'
+  printf '%s\n' "${GIT_STATUS_SHORT}"
+  echo '```'
+  echo ""
+  echo "## 5. Imminent Next Steps"
+  echo "- Validate the upgraded \`/panel/\` GUI in the browser: Dashboard breakdowns, CRUD tab views (create/edit/delete), multi-format exports (\`csv\`, \`tsv\`, \`json\`) with column toggles, and full browser telemetry inspection in \`lead_detail.php\`."
+  echo "- Run multi-site CMS simulations via \`./bin/simulate_cms_cases.sh\` while updating network CMS templates (\`endure.digital\`, \`ego.cx\`, \`soy.cx\`, \`triwy.com\`, \`upzal.com\`)."
+  echo "- Ensure \`config/vault_config.php\` on \`hangar\` is mode \`0600\` and clean synthetic test records after GUI validation."
+} > "${OUT_FILE}"
+
+echo "Generated ${OUT_FILE}"
