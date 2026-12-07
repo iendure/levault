@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://endure.digital">
-  <img src="https://endure.digital/assets/img/logo.svg" alt="ENDURE LeVault Logo — Accessible Markdown eBooks" width="240" />
+  <img src="https://raw.githubusercontent.com/iendure/iendure/refs/heads/main/logo.svg" alt="ENDURE LeVault Logo — Accessible Markdown eBooks" width="240" />
 </a>
 
 # ENDURE LeVault (`levault`) v1.0
