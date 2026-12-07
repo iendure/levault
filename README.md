@@ -1584,3 +1584,72 @@ When deploying **ENDURE LeVault** (*Accessible Markdown eBooks*, slug `levault`)
 ./bin/smoke_test_levault.sh
 git status -s
 ~~~
+
+
+
+  ## Common Search Terms
+
+<sub>
+self-hosted lead capture · lead capture api · self-hosted crm · segmentation crm ·
+email capture backend · form capture backend · web form backend · static site lead capture ·
+spa lead capture · jamstack forms · markdown ebook crm · epub publisher crm ·
+sqlite wal crm · sqlite lead database · php lead capture · php sqlite crm ·
+hmac unlock route · gated chapter unlock · markdown book preview gate ·
+anti-noise form filter · honeypot form filter · honeypot spam filter ·
+timing attack filter · disposable email filter · mx validation form ·
+rate limiting form · multi-domain lead capture · multilingual lead capture ·
+multi-subdomain telemetry · cross-domain telemetry · browser telemetry storage ·
+localstorage telemetry · sessionstorage telemetry · indexeddb telemetry ·
+cookie telemetry sync · navigation history tracking · visitor uid tracking ·
+lead scoring crm · vertical weighting crm · segment tagging crm ·
+csv export leads · self-hosted marketing crm · open source crm ·
+php crm · sqlite crm · no saas crm · privacy-first crm ·
+lead capture without saas · own your email list · self-hosted email list ·
+seo geo lead capture · generative engine optimization crm ·
+knowledge garden crm · markdown publisher tools · epub publisher tools ·
+self-hosted lead capture for publishers · open source lead capture api
+</sub>
+
+## Tags
+
+<sub>
+lead-capture · self-hosted-crm · segmentation-crm · email-capture · form-capture ·
+static-site · spa · jamstack · markdown · epub · ebook-publisher ·
+sqlite · sqlite-wal · php · pdo-sqlite · argon2id ·
+hmac · hashed-slug · gated-chapter · anti-noise · honeypot ·
+rate-limiting · mx-validation · disposable-email · csrf · telemetry ·
+navigation-history · visitor-uid · lead-scoring · segment-tags · vertical-weights ·
+multi-domain · multilingual · subdomain · csv-export · crm-dashboard ·
+open-source-crm · privacy-first · no-saas · knowledge-garden · geo ·
+seo · generative-engine-optimization · endure · built-to-last
+</sub>
+
+## Part of ENDURE
+
+<p align="center"><a href="https://endure.digital/" title="ENDURE Digital Web Portal"><img src="https://raw.githubusercontent.com/iendure/iendure/refs/heads/main/logo.svg" alt="ENDURE Digital" width="240" /></a></p>
+
+**ENDURE LeVault is built and maintained by [ENDURE](https://endure.digital/)**,
+a house of focused, durable tools. Discover the full catalogue at
+[endure.digital/brands](https://endure.digital/brands).
+
+<p align="center">
+  <a href="https://endure.digital/">Website</a> ·
+  <a href="https://endure.digital/brands">ENDURE brands</a> ·
+  <a href="https://github.com/iendure">GitHub</a> ·
+  <a href="https://contact.endure.digital/">Contact ENDURE Digital</a> ·
+  <a href="https://w.endure.digital/">WhatsApp</a>
+</p>
+
+## ENDURE Ecosystem
+
+<p align="center">
+  <a href="https://endure.digital/en/lab/">Software Lab (EN)</a> ·
+  <a href="https://endure.digital/es/lab/">Software Lab (ES)</a> ·
+  <a href="https://www.instagram.com/endure.digital/">Instagram</a> ·
+  <a href="https://www.facebook.com/endure.digital/">Facebook</a> ·
+  <a href="https://www.youtube.com/@endure.digital/">YouTube</a> ·
+  <a href="https://www.youtube.com/channel/UCQv4j7F_mHMTt1unTHj_t9Q?sub_confirmation=1">Subscribe</a> ·
+  <a href="https://x.com/endure_digital">X</a>
+</p>
+
+<sub>© ENDURE (@iendure) — Fernando José Caicedo Albarello · [endure.digital](https://endure.digital/)</sub>
