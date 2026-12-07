@@ -20,6 +20,8 @@
 
 </div>
 
+![ENDURE LeVault Project](https://github.com/iendure/levault/blob/main/LeVault.jpg?raw=true)
+
 ## Executive Summary & Quick Commands {#executive-summary}
 
 > Executive summary of LeVault for fast deployment across local, shared hosting, and VPS with ready-to-run PHP and SQLite commands.
